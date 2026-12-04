@@ -13,5 +13,7 @@ FROM nginx:1.29-alpine
 COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
 COPY docker/write-config.sh /docker-entrypoint.d/40-write-config.sh
 COPY --from=build /app/dist /usr/share/nginx/html
-RUN chmod +x /docker-entrypoint.d/40-write-config.sh
+# Strip Windows line endings in case the repo was checked out with CRLF.
+RUN sed -i 's/\r$//' /docker-entrypoint.d/40-write-config.sh /etc/nginx/conf.d/default.conf \
+    && chmod +x /docker-entrypoint.d/40-write-config.sh
 EXPOSE 80
