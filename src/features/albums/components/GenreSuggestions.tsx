@@ -32,7 +32,9 @@ const GenreSuggestions = ({
     return (
         <section className="flex flex-col gap-4 lg:max-w-md">
             <div className="flex items-center gap-3">
-                <TextLayout variant="heading">{t('genres.title')}</TextLayout>
+                <TextLayout variant="heading">
+                    {t(isLoading ? 'genres.loadingTitle' : 'genres.title')}
+                </TextLayout>
                 {isLoading && <Spinner className="text-primary" />}
             </div>
 

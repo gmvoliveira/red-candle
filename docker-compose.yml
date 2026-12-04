@@ -1,0 +1,11 @@
+services:
+  red-candle:
+    build: .
+    image: red-candle
+    ports:
+      - "${RED_CANDLE_PORT:-7373}:80"
+    environment:
+      # Address of the Girandole server, as reachable from your browser.
+      # Falls back to VITE_GIRANDOLE_BASE_URL, so one .env serves both.
+      GIRANDOLE_BASE_URL: ${GIRANDOLE_BASE_URL:-${VITE_GIRANDOLE_BASE_URL:?Set GIRANDOLE_BASE_URL or VITE_GIRANDOLE_BASE_URL in .env}}
+    restart: unless-stopped

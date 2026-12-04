@@ -44,6 +44,12 @@ describe('albums api', () => {
         await expect(listGenreSuggestions(1)).resolves.toEqual([])
     })
 
+    it('drops the blank suggestion Girandole returns when it has none', async () => {
+        mockFetch({ results: [{ album_id: 1, suggested_genres: [''] }] })
+
+        await expect(listGenreSuggestions(1)).resolves.toEqual([])
+    })
+
     it('posts the new genre and returns the updated album', async () => {
         const updated = makeAlbum({ genre: 'Drone' })
         const fetchSpy = mockFetch({ results: [updated] })

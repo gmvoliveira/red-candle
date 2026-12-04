@@ -7,3 +7,10 @@ interface ImportMetaEnv {
 interface ImportMeta {
     readonly env: ImportMetaEnv
 }
+
+/** Runtime config from `config.js`, written by the Docker image on startup. */
+interface Window {
+    __RED_CANDLE_CONFIG__?: {
+        girandoleBaseUrl?: string
+    }
+}

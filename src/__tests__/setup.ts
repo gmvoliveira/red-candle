@@ -16,3 +16,10 @@ Object.defineProperty(window, 'matchMedia', {
         removeEventListener: () => {},
     }),
 })
+
+// jsdom has no layout, so virtualized lists would render no rows. Give every
+// element a phone-sized box so the visible rows render.
+Object.defineProperties(HTMLElement.prototype, {
+    clientHeight: { configurable: true, get: () => 800 },
+    clientWidth: { configurable: true, get: () => 400 },
+})

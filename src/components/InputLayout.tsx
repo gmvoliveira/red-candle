@@ -1,15 +1,17 @@
-import { useId, type InputHTMLAttributes, type ReactNode } from 'react'
+import { useId, type InputHTMLAttributes, type ReactNode } from "react";
 
-import { cn } from '@/utils/cn'
+import { cn } from "@/utils/cn";
 
-interface InputLayoutProps
-    extends Omit<InputHTMLAttributes<HTMLInputElement>, 'id'> {
-    label: string
+interface InputLayoutProps extends Omit<
+    InputHTMLAttributes<HTMLInputElement>,
+    "id"
+> {
+    label: string;
     /** Decorative icon shown inside the input, on the left. */
-    icon?: ReactNode
+    icon?: ReactNode;
     /** Content next to the input, such as a submit button. */
-    trailing?: ReactNode
-    className?: string
+    trailing?: ReactNode;
+    className?: string;
 }
 
 const InputLayout = ({
@@ -17,13 +19,13 @@ const InputLayout = ({
     icon,
     trailing,
     className,
-    type = 'text',
+    type = "text",
     ...props
 }: InputLayoutProps) => {
-    const id = useId()
+    const id = useId();
 
     return (
-        <div className={cn('flex flex-col gap-2', className)}>
+        <div className={cn("flex flex-col gap-2", className)}>
             <label htmlFor={id} className="text-sm">
                 {label}
             </label>
@@ -41,8 +43,8 @@ const InputLayout = ({
                         id={id}
                         type={type}
                         className={cn(
-                            'h-12 w-full appearance-none rounded-lg border border-input bg-muted px-5 text-base text-foreground outline-none transition-shadow placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring',
-                            icon !== undefined && 'pl-12',
+                            "h-12 w-full appearance-none rounded-lg border-2 border-input-border bg-input px-5 text-base text-input-foreground outline-none transition-shadow placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring",
+                            icon !== undefined && "pl-12",
                         )}
                         {...props}
                     />
@@ -50,7 +52,7 @@ const InputLayout = ({
                 {trailing}
             </div>
         </div>
-    )
-}
+    );
+};
 
-export default InputLayout
+export default InputLayout;

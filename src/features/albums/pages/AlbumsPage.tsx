@@ -5,6 +5,7 @@ import MessageLayout from '@/components/MessageLayout'
 import PageLoader from '@/components/PageLoader'
 import ScreenLayout from '@/components/ScreenLayout'
 import candlestickImage from '@/images/candlestick-holder.svg'
+import { useDetailHistory } from '@/hooks/useDetailHistory'
 import { useTranslation } from '@/i18n'
 
 import { useAlbumsStore } from '../albumsStore'
@@ -34,6 +35,7 @@ const AlbumsPage = () => {
     )
     const selectedAlbum =
         albumsQuery.data?.find((album) => album.id === selectedAlbumId) ?? null
+    const closeAlbum = useDetailHistory(selectedAlbum !== null, clearSelection)
 
     // Only report the mutation state for the album that is on screen.
     const isMutationForSelectedAlbum =
@@ -70,9 +72,9 @@ const AlbumsPage = () => {
             sidebar={
                 <>
                     <AlbumFilter />
-                    <nav className="-mx-4 mt-6 min-h-0 flex-1 overflow-auto border-t border-border px-4 py-6 lg:-mx-8 lg:px-8">
+                    <nav className="-mx-4 mt-6 flex min-h-0 flex-1 flex-col border-t border-border lg:-mx-8">
                         {albumsQuery.isError ? (
-                            <MessageLayout variant="error">
+                            <MessageLayout variant="error" className="mx-4 my-6 lg:mx-8">
                                 {t('albums.list.error')}
                             </MessageLayout>
                         ) : (
@@ -91,7 +93,7 @@ const AlbumsPage = () => {
                     <AlbumHeader
                         album={selectedAlbum}
                         pendingGenre={pendingGenre}
-                        onBack={clearSelection}
+                        onBack={closeAlbum}
                     />
                     <GenreSuggestions
                         key={selectedAlbum.id}

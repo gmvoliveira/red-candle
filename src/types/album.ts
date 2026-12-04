@@ -12,7 +12,7 @@ export interface Album {
 
 export interface GenreSuggestion {
     album_id: number
-    suggested_genres: string[]
+    suggested_genres: string[] | null
 }
 
 export interface UpdateAlbumGenreInput {

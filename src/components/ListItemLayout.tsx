@@ -1,4 +1,4 @@
-import type { LiHTMLAttributes } from 'react'
+import type { ComponentProps } from 'react'
 
 import { cn } from '@/utils/cn'
 
@@ -10,7 +10,7 @@ const listItemVariants = {
     plain: 'flex',
 } as const
 
-interface ListItemLayoutProps extends LiHTMLAttributes<HTMLLIElement> {
+interface ListItemLayoutProps extends ComponentProps<'li'> {
     variant?: keyof typeof listItemVariants
 }
 

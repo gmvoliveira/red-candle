@@ -10,9 +10,17 @@ export class ApiError extends Error {
     }
 }
 
+/**
+ * Girandole address: the runtime config from the Docker image if set,
+ * otherwise `VITE_GIRANDOLE_BASE_URL` from `.env`.
+ */
+const getBaseUrl = (): string =>
+    window.__RED_CANDLE_CONFIG__?.girandoleBaseUrl ||
+    import.meta.env.VITE_GIRANDOLE_BASE_URL
+
 /** Absolute URL of a Girandole endpoint, e.g. `getApiUrl('album/')`. */
 export const getApiUrl = (path: string): string => {
-    const baseUrl = import.meta.env.VITE_GIRANDOLE_BASE_URL.replace(/\/+$/, '')
+    const baseUrl = getBaseUrl().replace(/\/+$/, '')
     return `${baseUrl}/${path.replace(/^\/+/, '')}`
 }
 

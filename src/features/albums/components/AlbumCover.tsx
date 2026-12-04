@@ -6,7 +6,7 @@ import { getAlbumArtUrl } from '../api/getAlbumArtUrl'
 
 const sizes = {
     sm: 'size-12',
-    lg: 'size-20 lg:size-32',
+    lg: 'size-40 sm:size-32',
 } as const
 
 interface AlbumCoverProps {
@@ -31,7 +31,7 @@ const AlbumCover = ({ album, size = 'sm', className }: AlbumCoverProps) => {
                     src={getAlbumArtUrl(album.id)}
                     alt={t('albums.cover.alt')}
                     loading="lazy"
-                    className="max-h-full max-w-full rounded-md"
+                    className="size-full rounded-md object-cover"
                 />
             )}
         </div>

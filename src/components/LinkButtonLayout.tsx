@@ -1,8 +1,7 @@
 import type { AnchorHTMLAttributes } from 'react'
 
+import { buttonBaseClassName, buttonVariants, type ButtonVariant } from '@/constants/buttonVariants'
 import { cn } from '@/utils/cn'
-
-import { buttonBaseClassName, buttonVariants, type ButtonVariant } from './buttonVariants'
 
 interface LinkButtonLayoutProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
     variant?: ButtonVariant

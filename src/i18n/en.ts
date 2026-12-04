@@ -13,6 +13,7 @@ export const en = {
     'albums.genre.none': 'Set a genre below...',
     'albums.genre.updating': 'Updating the genre',
     'genres.title': 'Modify genre',
+    'genres.loadingTitle': 'Retrieving genres',
     'genres.list.label': 'Genre suggestions',
     'genres.empty': "Oops! We couldn't find any genre suggestions for this album.",
     'genres.error': "Couldn't load genre suggestions. Please try again!",

@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { render, screen, within } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
@@ -87,6 +87,20 @@ describe('AlbumsPage', () => {
             'http://girandole.test/album/2/genres',
             expect.objectContaining({ method: 'POST', body: '["Drone"]' }),
         )
+    })
+
+    it('closes the album on phones with the back button or browser back', async () => {
+        mockGirandole()
+        const user = userEvent.setup()
+        renderPage()
+
+        await user.click(await screen.findByRole('button', { name: /Succession/ }))
+        await user.click(screen.getByRole('button', { name: 'Go back to the album list' }))
+        await waitFor(() => expect(useAlbumsStore.getState().selectedAlbumId).toBeNull())
+
+        await user.click(screen.getByRole('button', { name: /Succession/ }))
+        window.history.back()
+        await waitFor(() => expect(useAlbumsStore.getState().selectedAlbumId).toBeNull())
     })
 
     it('sets a custom genre with Enter', async () => {

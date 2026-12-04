@@ -1,3 +1,5 @@
+import type { ComponentProps } from 'react'
+
 import ButtonLayout from '@/components/ButtonLayout'
 import ListItemLayout from '@/components/ListItemLayout'
 import TextLayout from '@/components/TextLayout'
@@ -6,13 +8,19 @@ import type { Album } from '@/types/album'
 
 import AlbumCover from './AlbumCover'
 
-interface AlbumListItemProps {
+/** Extra list item props, e.g. the positioning from a virtualized list. */
+interface AlbumListItemProps extends Omit<ComponentProps<'li'>, 'onSelect'> {
     album: Album
     isSelected: boolean
     onSelect: (albumId: number) => void
 }
 
-const AlbumListItem = ({ album, isSelected, onSelect }: AlbumListItemProps) => {
+const AlbumListItem = ({
+    album,
+    isSelected,
+    onSelect,
+    ...listItemProps
+}: AlbumListItemProps) => {
     const { t } = useTranslation()
     const title = t('albums.detail.title', {
         album: album.album,
@@ -20,7 +28,7 @@ const AlbumListItem = ({ album, isSelected, onSelect }: AlbumListItemProps) => {
     })
 
     return (
-        <ListItemLayout variant="plain">
+        <ListItemLayout variant="plain" {...listItemProps}>
             <ButtonLayout
                 variant="listItem"
                 aria-current={isSelected}

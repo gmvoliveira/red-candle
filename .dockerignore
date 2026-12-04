@@ -1,0 +1,12 @@
+node_modules
+dist
+build
+coverage
+design
+.git
+.env
+.env.*
+!.env.example
+.vscode
+.DS_Store
+*.log

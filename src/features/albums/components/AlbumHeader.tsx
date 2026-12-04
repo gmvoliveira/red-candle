@@ -23,17 +23,30 @@ interface AlbumHeaderProps {
 const AlbumHeader = ({ album, pendingGenre, onBack }: AlbumHeaderProps) => {
     const { t } = useTranslation()
 
+    const rymLink = (
+        <LinkButtonLayout href={getRymSearchUrl(album)} external>
+            {t('albums.detail.findOnRym')}
+        </LinkButtonLayout>
+    )
+
     return (
-        <CardLayout as="header" className="flex flex-col gap-4">
-            <ButtonLayout
-                variant="ghost"
-                aria-label={t('albums.detail.back')}
-                onClick={onBack}
-                className="self-start lg:hidden"
+        <>
+            {/* Below desktop: a sticky bar with back on the left, actions on the right. */}
+            <div className="sticky top-0 z-10 -mx-4 -mt-4 -mb-4 flex items-center justify-between bg-muted/90 py-2 pr-4 pl-2 backdrop-blur lg:hidden">
+                <ButtonLayout
+                    variant="icon"
+                    aria-label={t('albums.detail.back')}
+                    onClick={onBack}
+                >
+                    <FontAwesomeIcon icon={faArrowLeft} />
+                </ButtonLayout>
+                {rymLink}
+            </div>
+
+            <CardLayout
+                as="header"
+                className="flex flex-col gap-4 sm:flex-row sm:gap-6 lg:gap-8"
             >
-                <FontAwesomeIcon icon={faArrowLeft} className="text-xl" />
-            </ButtonLayout>
-            <div className="flex gap-4 lg:gap-8">
                 <AlbumCover album={album} size="lg" />
                 <div className="flex min-w-0 flex-1 flex-col gap-1">
                     <TextLayout variant="title">
@@ -43,7 +56,7 @@ const AlbumHeader = ({ album, pendingGenre, onBack }: AlbumHeaderProps) => {
                         })}
                     </TextLayout>
                     <TextLayout variant="subtitle">{album.albumartist}</TextLayout>
-                    <div className="mt-auto flex flex-wrap items-center gap-2 pt-4">
+                    <div className="flex items-center justify-between gap-2 pt-3 sm:mt-auto sm:pt-4">
                         {pendingGenre !== null ? (
                             <BadgeLayout>
                                 {pendingGenre}
@@ -54,17 +67,11 @@ const AlbumHeader = ({ album, pendingGenre, onBack }: AlbumHeaderProps) => {
                                 {album.genre || t('albums.genre.none')}
                             </BadgeLayout>
                         )}
-                        <LinkButtonLayout
-                            href={getRymSearchUrl(album)}
-                            external
-                            className="ml-auto"
-                        >
-                            {t('albums.detail.findOnRym')}
-                        </LinkButtonLayout>
+                        <div className="hidden lg:block">{rymLink}</div>
                     </div>
                 </div>
-            </div>
-        </CardLayout>
+            </CardLayout>
+        </>
     )
 }
 
