@@ -30,7 +30,9 @@ const ScreenLayout = ({ sidebar, children, mobilePane }: ScreenLayoutProps) => {
             </aside>
             <main
                 className={cn(
-                    'min-w-0 flex-1 flex-col overflow-auto bg-muted p-4 lg:static lg:z-auto lg:flex lg:p-12',
+                    // No top padding on phones: the content's own top bar sits flush
+                    // against the top of the screen.
+                    'min-w-0 flex-1 flex-col overflow-auto bg-muted px-4 pb-4 lg:static lg:z-auto lg:flex lg:p-12',
                     mobilePane === 'content' ? 'fixed inset-0 z-10 flex' : 'hidden',
                 )}
             >

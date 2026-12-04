@@ -22,18 +22,24 @@
         @apply font-bold;
     }
 
-    ::-webkit-scrollbar {
-        width: 20px;
-    }
+    /*
+     * Custom scrollbar for mouse users only. Touch devices keep their
+     * default thin overlay scrollbar.
+     */
+    @media (hover: hover) and (pointer: fine) {
+        ::-webkit-scrollbar {
+            width: 20px;
+        }
 
-    ::-webkit-scrollbar-track-piece {
-        background-color: transparent;
-    }
+        ::-webkit-scrollbar-track-piece {
+            background-color: transparent;
+        }
 
-    ::-webkit-scrollbar-thumb:vertical {
-        border: 2px solid var(--rc-background);
-        background-color: var(--rc-accent);
-        border-radius: 4px;
+        ::-webkit-scrollbar-thumb:vertical {
+            border: 2px solid var(--rc-background);
+            background-color: var(--rc-accent);
+            border-radius: 4px;
+        }
     }
 }
 
