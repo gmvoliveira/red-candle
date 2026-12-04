@@ -1,0 +1,14 @@
+# Normalize line endings; Windows checkouts must not turn these into CRLF.
+* text=auto eol=lf
+
+# Run inside Linux containers, where CRLF breaks them.
+*.sh text eol=lf
+Dockerfile text eol=lf
+docker/** text eol=lf
+
+# Binary assets.
+*.png binary
+*.jpg binary
+*.ico binary
+*.ai binary
+*.xd binary
