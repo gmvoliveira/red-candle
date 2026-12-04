@@ -31,12 +31,8 @@ const AlbumHeader = ({ album, pendingGenre, onBack }: AlbumHeaderProps) => {
 
     return (
         <>
-            {/*
-                Below desktop: a sticky bar with back on the left, actions on the
-                right. `-top-4` cancels the page padding, so it sticks flush to
-                the top instead of leaving a gap content scrolls through.
-            */}
-            <div className="sticky -top-4 z-10 -mx-4 -mt-4 -mb-4 flex items-center justify-between bg-muted/90 py-2 pr-4 pl-2 backdrop-blur lg:hidden">
+            {/* Below desktop: a sticky bar with back on the left, actions on the right. */}
+            <div className="sticky top-0 z-10 -mx-4 -mb-4 flex items-center justify-between bg-muted/90 py-2 pr-4 pl-2 backdrop-blur lg:hidden">
                 <ButtonLayout
                     variant="icon"
                     aria-label={t('albums.detail.back')}
