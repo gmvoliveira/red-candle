@@ -1,0 +1,53 @@
+@import 'tailwindcss';
+@config '../tailwind.config.ts';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+    html,
+    body,
+    #root {
+        height: 100%;
+    }
+
+    body {
+        @apply bg-background text-foreground font-sans leading-snug antialiased;
+    }
+
+    h1,
+    h2,
+    h3,
+    button,
+    label {
+        @apply font-bold;
+    }
+
+    ::-webkit-scrollbar {
+        width: 20px;
+    }
+
+    ::-webkit-scrollbar-track-piece {
+        background-color: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb:vertical {
+        border: 2px solid var(--rc-background);
+        background-color: var(--rc-accent);
+        border-radius: 4px;
+    }
+}
+
+@theme {
+    --animate-fade-slide-in: fade-slide-in 0.2s ease-out;
+
+    @keyframes fade-slide-in {
+        from {
+            opacity: 0;
+            transform: translateY(-0.25rem);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+}
